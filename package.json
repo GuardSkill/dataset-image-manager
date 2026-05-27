@@ -1,0 +1,78 @@
+{
+  "name": "dataset-image-manager",
+  "displayName": "Dataset Image Manager",
+  "description": "Review image folders with fast delete, paired-file cleanup, and label tools.",
+  "version": "0.0.1",
+  "publisher": "GuardSkill",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onCommand:imageManager.openFolder",
+    "onCommand:imageManager.openFromExplorer"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "imageManager.openFolder",
+        "title": "Image Manager: Open Folder"
+      },
+      {
+        "command": "imageManager.openFromExplorer",
+        "title": "Open In Image Manager"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "imageManager.openFromExplorer",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@90"
+        },
+        {
+          "command": "imageManager.openFromExplorer",
+          "when": "resourceExtname =~ /\\.(png|jpg|jpeg|webp|gif|bmp|avif)$/i",
+          "group": "navigation@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "imageManager.openFolder",
+          "when": "workspaceFolderCount >= 0"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Image Manager",
+      "properties": {
+        "imageManager.translateEndpoint": {
+          "type": "string",
+          "default": "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=",
+          "description": "Translation endpoint used for translating labels to Chinese."
+        },
+        "imageManager.recursive": {
+          "type": "boolean",
+          "default": false,
+          "description": "Scan subfolders when opening an image folder."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "typescript": "^5.4.5"
+  }
+}
